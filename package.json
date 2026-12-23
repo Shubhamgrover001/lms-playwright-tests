@@ -1,0 +1,17 @@
+{
+  "name": "lms-playwright-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI and API test suite for the LMS Portal, built with Playwright Test",
+  "scripts": {
+    "app": "node scripts/get-app.js",
+    "pretest": "node scripts/get-app.js",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:smoke": "playwright test --grep @smoke",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
