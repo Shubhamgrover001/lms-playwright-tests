@@ -7,7 +7,9 @@
     "app": "node scripts/get-app.js",
     "pretest": "node scripts/get-app.js",
     "test": "playwright test",
+    "pretest:ui": "node scripts/get-app.js",
     "test:ui": "playwright test --ui",
+    "pretest:smoke": "node scripts/get-app.js",
     "test:smoke": "playwright test --grep @smoke",
     "report": "playwright show-report"
   },

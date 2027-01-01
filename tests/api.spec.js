@@ -42,7 +42,10 @@ test.describe('Sync API', () => {
     });
   }
 
-  for (const path of ['/server.js', '/package.json', '/data/lms-data.json', '/.git/config', '/%2e%2e/package.json']) {
+  // The last path leaves public/ and comes back to a real image, so it is only
+  // refused if the server blocks "..". The slashes are encoded because the client
+  // would otherwise resolve the ".." before sending the request.
+  for (const path of ['/server.js', '/package.json', '/data/lms-data.json', '/.git/config', '/..%2fpublic%2ficon-192.png']) {
     test(`private file is not served: ${path}`, async ({ request }) => {
       expect((await request.get(path)).status()).toBe(404);
     });
